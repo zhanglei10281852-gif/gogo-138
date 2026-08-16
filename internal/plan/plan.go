@@ -319,7 +319,7 @@ func (b *builder) dilute(step script.Step, d *deck.Deck) error {
 	if !d.Has(step.WithItem) {
 		return fmt.Errorf("line %d: %s is not on the deck", step.Line, step.WithItem)
 	}
-	diluent := round1(step.VolumeUL * step.Factor)
+	diluent := round1(step.VolumeUL * (step.Factor - 1))
 	stock := step.FromWells[0]
 	source := step.WithWells[0]
 
